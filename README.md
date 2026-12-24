@@ -4,7 +4,7 @@
 
 [Русская версия](#bezland-на-русском)
 
-> **Status: early development.** The current repository contains the first Rust + Slint application scaffold. Windows integrations and production-ready floating-window behavior are still being implemented.
+> **Status: early development.** The first Windows floating-island behavior is now in place; system integrations and multi-monitor support are still being implemented.
 
 ## Principles
 
@@ -16,7 +16,9 @@
 ## Current foundation
 
 - Rust application with Slint UI.
-- Expandable island prototype.
+- Compact, expandable island window with smooth height animation.
+- Borderless, always-on-top Windows window, centered at the top of the primary display.
+- Header drag gesture using the native Windows window-move interaction.
 - Dark, Light, and Glass theme selection.
 - Theme persistence in the user's application config directory.
 - Separated app, settings, theme, module, and platform layers.
@@ -75,8 +77,8 @@ bezland/
 
 ## Roadmap
 
-1. Stabilize frameless, always-on-top window behavior and positioning.
-2. Add dragging, multi-monitor support, and system tray integration.
+1. Harden native window behavior and add multi-monitor-aware positioning.
+2. Add system tray integration and a reliable close/hide workflow.
 3. Build the settings window and theme editor.
 4. Implement Windows volume and media-session integrations.
 5. Add notifications, battery, and clipboard modules.
@@ -97,7 +99,7 @@ MIT. See [LICENSE](LICENSE).
 
 **Лёгкий настольный Dynamic Island для Windows 10 и Windows 11.**
 
-> **Статус: ранняя разработка.** Сейчас в репозитории находится первый каркас приложения на Rust и Slint. Интеграции с Windows и полноценное поведение плавающего окна ещё разрабатываются.
+> **Статус: ранняя разработка.** Базовое поведение плавающего окна Windows уже реализовано; системные интеграции и поддержка нескольких мониторов находятся в разработке.
 
 ## Принципы
 
@@ -109,7 +111,9 @@ MIT. See [LICENSE](LICENSE).
 ## Что уже заложено
 
 - Приложение на Rust с интерфейсом Slint.
-- Прототип раскрывающейся панели.
+- Компактная раскрывающаяся панель с плавной анимацией высоты.
+- Окно без рамки, поверх остальных окон, по центру верхней части основного экрана.
+- Перетаскивание панели мышью с использованием штатного механизма Windows.
 - Переключение тем Dark, Light и Glass.
 - Сохранение выбранной темы в конфигурации пользователя.
 - Разделение приложения, настроек, тем, модулей и платформенного слоя.
@@ -150,8 +154,8 @@ cargo check --all-targets
 
 ## Дорожная карта
 
-1. Довести поведение окна без рамки, поверх остальных окон и позиционирование.
-2. Добавить перетаскивание, поддержку нескольких мониторов и системный трей.
+1. Улучшить нативное поведение окна и добавить позиционирование с учётом нескольких мониторов.
+2. Добавить системный трей и надёжное скрытие/закрытие панели.
 3. Создать полноценное окно настроек и редактор тем.
 4. Реализовать управление громкостью и интеграцию с медиасессиями Windows.
 5. Добавить уведомления, батарею и буфер обмена.
