@@ -3,7 +3,7 @@
 //! Slint owns rendering; this module applies the small set of native window
 //! styles needed to make bezland behave like a desktop island.
 
-use std::{ffi::c_void, iter};
+use std::ffi::c_void;
 
 type Hwnd = *mut c_void;
 type Bool = i32;
@@ -46,10 +46,7 @@ unsafe extern "system" {
 ///
 /// The window is looked up by its stable title after Slint has created it.
 pub fn configure_window() -> bool {
-    let title: Vec<u16> = iter::once(b'e' as u16)
-        .chain("bezland".encode_utf16())
-        .chain(iter::once(0))
-        .collect();
+    let title: Vec<u16> = "bezland\0".encode_utf16().collect();
 
     // SAFETY: The title is a valid, null-terminated UTF-16 string. All handles
     // are checked before being passed to subsequent Win32 calls.
