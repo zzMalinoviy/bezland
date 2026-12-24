@@ -24,6 +24,8 @@ const SM_CXSCREEN: Int = 0;
 const WINDOW_WIDTH: Int = 440;
 const WINDOW_HEIGHT: Int = 150;
 const TOP_OFFSET: Int = 8;
+const WM_NCLBUTTONDOWN: Uint = 0x00A1;
+const HTCAPTION: usize = 2;
 
 #[link(name = "user32")]
 unsafe extern "system" {
@@ -40,18 +42,21 @@ unsafe extern "system" {
         flags: Uint,
     ) -> Bool;
     fn GetSystemMetrics(index: Int) -> Int;
+    fn ReleaseCapture() -> Bool;
+    fn SendMessageW(hwnd: Hwnd, message: Uint, wparam: usize, lparam: isize) -> isize;
+}
+
+fn find_window() -> Hwnd {
+    let title: Vec<u16> = "bezland\0".encode_utf16().collect();
+    // SAFETY: title is a valid, null-terminated UTF-16 string.
+    unsafe { FindWindowW(std::ptr::null(), title.as_ptr()) }
 }
 
 /// Converts the Slint window into a compact, borderless, always-on-top island.
-///
-/// The window is looked up by its stable title after Slint has created it.
 pub fn configure_window() -> bool {
-    let title: Vec<u16> = "bezland\0".encode_utf16().collect();
-
-    // SAFETY: The title is a valid, null-terminated UTF-16 string. All handles
-    // are checked before being passed to subsequent Win32 calls.
+    // SAFETY: The returned handle is checked before use.
     unsafe {
-        let hwnd = FindWindowW(std::ptr::null(), title.as_ptr());
+        let hwnd = find_window();
         if hwnd.is_null() {
             tracing::warn!("Could not find the bezland window; native styling skipped");
             return false;
@@ -82,5 +87,19 @@ pub fn configure_window() -> bool {
 
         tracing::info!("Native island window configured");
         true
+    }
+}
+
+/// Starts the standard Windows window-move interaction for the island.
+pub fn start_drag() {
+    // SAFETY: The handle is checked and the message parameters are the
+    // documented WM_NCLBUTTONDOWN / HTCAPTION combination.
+    unsafe {
+        let hwnd = find_window();
+        if hwnd.is_null() {
+            return;
+        }
+        ReleaseCapture();
+        SendMessageW(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, 0);
     }
 }
