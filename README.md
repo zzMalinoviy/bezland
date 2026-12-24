@@ -6,6 +6,12 @@
 
 > **Status: early development.** The first Windows floating-island behavior is now in place; system integrations and multi-monitor support are still being implemented.
 
+## Download and install
+
+Windows x64 installer builds are published in [GitHub Releases](https://github.com/zzMalinoviy/bezland/releases). Download `bezland-Setup.exe`, run it, and follow the setup wizard. No Rust, Git, or command line is required.
+
+The installer creates a Start Menu shortcut and can optionally create a desktop shortcut. The app can be uninstalled through Windows Settings.
+
 ## Principles
 
 - **Lightweight:** no browser runtime or unnecessary background polling.
@@ -21,8 +27,7 @@
 - Header drag gesture using the native Windows window-move interaction.
 - Dark, Light, and Glass theme selection.
 - Theme persistence in the user's application config directory.
-- Separated app, settings, theme, module, and platform layers.
-- Windows GitHub Actions CI for formatting and compilation checks.
+- Windows installer pipeline using Inno Setup and GitHub Actions.
 
 ## Planned modules
 
@@ -50,29 +55,18 @@ cd bezland
 cargo run
 ```
 
-Verify locally:
-
-```powershell
-cargo fmt --all -- --check
-cargo check --all-targets
-```
-
 ## Layout
 
 ```text
 bezland/
-├── .github/workflows/ci.yml
+├── .github/workflows/
+│   ├── ci.yml
+│   └── release.yml
+├── installer/bezland.iss
 ├── ui/main.slint
 ├── src/
-│   ├── app.rs
-│   ├── main.rs
-│   ├── settings.rs
-│   ├── theme.rs
-│   ├── modules/
-│   └── platform/windows/
 ├── build.rs
-├── Cargo.toml
-└── README.md
+└── Cargo.toml
 ```
 
 ## Roadmap
@@ -83,7 +77,6 @@ bezland/
 4. Implement Windows volume and media-session integrations.
 5. Add notifications, battery, and clipboard modules.
 6. Measure idle CPU/RAM usage and optimize against real measurements.
-7. Publish reproducible Windows release builds.
 
 ## Contributing
 
@@ -101,12 +94,16 @@ MIT. See [LICENSE](LICENSE).
 
 > **Статус: ранняя разработка.** Базовое поведение плавающего окна Windows уже реализовано; системные интеграции и поддержка нескольких мониторов находятся в разработке.
 
-## Принципы
+## Скачать и установить
 
-- **Лёгкость:** без браузерного движка и ненужной фоновой нагрузки.
-- **Модульность:** функции изолированы и развиваются независимо.
-- **Внешний вид:** минимализм, плавные переходы и переключаемые темы.
-- **Windows-first:** поддержка Windows 10 и Windows 11.
+Готовые установщики для **Windows x64** будут публиковаться в разделе [GitHub Releases](https://github.com/zzMalinoviy/bezland/releases).
+
+1. Скачай файл `bezland-Setup.exe`.
+2. Запусти его двойным щелчком.
+3. Следуй инструкциям установщика.
+4. После установки запусти bezland через меню «Пуск» или ярлык на рабочем столе.
+
+Rust, Git, терминал и ручная сборка не нужны. Установщик создаёт ярлык в меню «Пуск», а ярлык на рабочем столе можно выбрать при установке. Удалить приложение можно через «Параметры Windows → Приложения».
 
 ## Что уже заложено
 
@@ -116,8 +113,7 @@ MIT. See [LICENSE](LICENSE).
 - Перетаскивание панели мышью с использованием штатного механизма Windows.
 - Переключение тем Dark, Light и Glass.
 - Сохранение выбранной темы в конфигурации пользователя.
-- Разделение приложения, настроек, тем, модулей и платформенного слоя.
-- GitHub Actions для проверки форматирования и компиляции под Windows.
+- Автоматическая сборка Windows-инсталлятора через GitHub Actions и Inno Setup.
 
 ## Планируемые модули
 
@@ -132,12 +128,9 @@ MIT. See [LICENSE](LICENSE).
 | Буфер обмена | Быстрые действия с буфером | В планах |
 | Настройки | Параметры пользователя | Начальная версия |
 
-## Сборка на Windows
+## Сборка из исходного кода
 
-Требования:
-- Windows 10 или Windows 11
-- Стабильный Rust с [rustup.rs](https://rustup.rs/)
-- Visual Studio Build Tools с компонентом **Разработка классических приложений на C++**
+Для разработчиков:
 
 ```powershell
 git clone https://github.com/zzMalinoviy/bezland.git
@@ -145,12 +138,7 @@ cd bezland
 cargo run
 ```
 
-Локальная проверка:
-
-```powershell
-cargo fmt --all -- --check
-cargo check --all-targets
-```
+Требуются Windows 10/11, стабильный Rust и Visual Studio Build Tools с компонентом «Разработка классических приложений на C++».
 
 ## Дорожная карта
 
@@ -160,11 +148,6 @@ cargo check --all-targets
 4. Реализовать управление громкостью и интеграцию с медиасессиями Windows.
 5. Добавить уведомления, батарею и буфер обмена.
 6. Измерить потребление CPU/RAM в простое и оптимизировать по результатам.
-7. Подготовить воспроизводимые сборки Windows для GitHub Releases.
-
-## Участие в разработке
-
-Предложения и pull request приветствуются. В отчётах об ошибках указывайте версию Windows, шаги воспроизведения и логи.
 
 ## Лицензия
 
