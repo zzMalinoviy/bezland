@@ -15,6 +15,9 @@ impl Application {
 
         window.set_theme_index(settings.borrow().theme.index() as i32);
 
+        #[cfg(target_os = "windows")]
+        crate::platform::windows::configure_window();
+
         {
             let weak = window.as_weak();
             window.on_toggle_expanded(move || {
