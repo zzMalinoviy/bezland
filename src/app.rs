@@ -46,10 +46,10 @@ impl Application {
     }
 
     pub fn run(self) -> Result<(), slint::PlatformError> {
-        self.window.window().show()?;
-
         #[cfg(target_os = "windows")]
-        crate::platform::windows::configure_window();
+        slint::Timer::single_shot(std::time::Duration::from_millis(150), || {
+            crate::platform::windows::configure_window();
+        });
 
         self.window.run()
     }
