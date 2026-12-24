@@ -21,7 +21,7 @@ const SWP_NOACTIVATE: Uint = 0x0010;
 const SWP_SHOWWINDOW: Uint = 0x0040;
 const SWP_FRAMECHANGED: Uint = 0x0020;
 const SM_CXSCREEN: Int = 0;
-const WINDOW_WIDTH: Int = 560;
+const WINDOW_WIDTH: Int = 440;
 const WINDOW_HEIGHT: Int = 150;
 const TOP_OFFSET: Int = 8;
 
