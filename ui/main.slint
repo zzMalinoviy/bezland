@@ -8,6 +8,7 @@ export component MainWindow inherits Window {
     in-out property <int> theme_index: 0;
     callback toggle_expanded();
     callback next_theme();
+    callback start_drag();
 
     Rectangle {
         x: 0px;
@@ -66,6 +67,29 @@ export component MainWindow inherits Window {
             y: 8px;
             width: 300px;
             height: 48px;
+            property <length> drag-start-x: 0px;
+            property <length> drag-start-y: 0px;
+            property <bool> drag-started: false;
+
+            pointer-event(event) => {
+                if (event.button == PointerEventButton.left && event.kind == PointerEventKind.down) {
+                    self.drag-start-x = self.mouse-x;
+                    self.drag-start-y = self.mouse-y;
+                    self.drag-started = false;
+                }
+            }
+
+            moved => {
+                if (self.pressed && !self.drag-started &&
+                    (self.mouse-x > self.drag-start-x + 6px ||
+                     self.mouse-x < self.drag-start-x - 6px ||
+                     self.mouse-y > self.drag-start-y + 6px ||
+                     self.mouse-y < self.drag-start-y - 6px)) {
+                    self.drag-started = true;
+                    root.start_drag();
+                }
+            }
+
             clicked => { root.toggle_expanded(); }
         }
 
