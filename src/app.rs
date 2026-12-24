@@ -15,7 +15,6 @@ impl Application {
 
         window.set_theme_index(settings.borrow().theme.index() as i32);
 
-
         {
             let weak = window.as_weak();
             window.on_toggle_expanded(move || {
@@ -39,6 +38,9 @@ impl Application {
                 }
             });
         }
+
+        #[cfg(target_os = "windows")]
+        window.on_start_drag(crate::platform::windows::start_drag);
 
         Ok(Self { window })
     }
