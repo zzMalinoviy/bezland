@@ -10,63 +10,147 @@ export component MainWindow inherits Window {
     callback next_theme();
     callback start_drag();
 
+    // The transparent margins let the island breathe instead of filling
+    // the entire native window with a large rectangular panel.
     Rectangle {
-        x: 0px;
-        y: 0px;
-        width: parent.width;
-        height: root.expanded ? 132px : 64px;
-        background: root.theme_index == 0 ? #111318
-            : root.theme_index == 1 ? #e9edf4
-            : #25232d;
-        border-radius: 30px;
+        x: root.expanded ? 12px : 40px;
+        y: 4px;
+        width: root.expanded ? 416px : 360px;
+        height: root.expanded ? 142px : 62px;
+        background: root.theme_index == 0 ? #111319
+            : root.theme_index == 1 ? #f5f6fa
+            : #1c1b25;
+        border-radius: root.expanded ? 27px : 31px;
         border-width: 1px;
-        border-color: root.theme_index == 0 ? #30343d
-            : root.theme_index == 1 ? #ffffff
-            : #514765;
+        border-color: root.theme_index == 0 ? #30343e
+            : root.theme_index == 1 ? #dfe3eb
+            : #454052;
 
-        animate height {
-            duration: 220ms;
-            easing: ease-in-out;
+        animate x { duration: 240ms; easing: ease-in-out; }
+        animate width { duration: 240ms; easing: ease-in-out; }
+        animate height { duration: 240ms; easing: ease-in-out; }
+        animate border-radius { duration: 240ms; easing: ease-in-out; }
+
+        // Small accent mark.
+        Rectangle {
+            x: 19px;
+            y: 19px;
+            width: 25px;
+            height: 25px;
+            border-radius: 9px;
+            background: root.theme_index == 0 ? #a6f36b
+                : root.theme_index == 1 ? #273b25
+                : #c6a7ff;
+            Rectangle {
+                x: 8px;
+                y: 8px;
+                width: 9px;
+                height: 9px;
+                border-radius: 5px;
+                background: root.theme_index == 0 ? #182017
+                    : root.theme_index == 1 ? #d8f6c8
+                    : #292236;
+            }
         }
 
         Text {
-            x: 26px;
-            y: 18px;
+            x: 55px;
+            y: 15px;
             text: "bezland";
-            color: root.theme_index == 1 ? #17191f : #f5f6fa;
-            font-size: 19px;
+            color: root.theme_index == 1 ? #171a22 : #f5f6fa;
+            font-size: 17px;
             font-weight: 700;
             vertical-alignment: center;
         }
 
         Text {
-            x: 120px;
-            y: 21px;
-            text: root.expanded ? "QUICK PANEL" : "READY";
-            color: root.theme_index == 1 ? #626875 : #8c929f;
-            font-size: 10px;
+            x: 56px;
+            y: 36px;
+            text: root.expanded ? "DESKTOP COMPANION" : "YOUR DESKTOP, IN FLOW";
+            color: root.theme_index == 1 ? #777f8d : #858c9a;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            vertical-alignment: center;
+        }
+
+        // Theme control remains the only active control in this prototype.
+        Rectangle {
+            x: parent.width - 83px;
+            y: 15px;
+            width: 66px;
+            height: 31px;
+            border-radius: 16px;
+            background: root.theme_index == 0 ? #242832
+                : root.theme_index == 1 ? #e7eaf0
+                : #302c3c;
+            Text {
+                width: parent.width;
+                height: parent.height;
+                text: root.theme_index == 0 ? "DARK"
+                    : root.theme_index == 1 ? "LIGHT"
+                    : "GLASS";
+                color: root.theme_index == 1 ? #555e6d : #c5cad4;
+                font-size: 9px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        if root.expanded: Rectangle {
+            x: 18px;
+            y: 62px;
+            width: parent.width - 36px;
+            height: 1px;
+            background: root.theme_index == 1 ? #e1e4eb : #2b2e38;
+        }
+
+        if root.expanded: Text {
+            x: 20px;
+            y: 75px;
+            text: "A quieter way to interact with Windows.";
+            color: root.theme_index == 1 ? #343b48 : #e6e8ee;
+            font-size: 13px;
             font-weight: 600;
             vertical-alignment: center;
         }
 
-        Text {
-            x: parent.width - 112px;
-            y: 20px;
-            width: 82px;
-            text: root.theme_index == 0 ? "DARK"
-                : root.theme_index == 1 ? "LIGHT"
-                : "GLASS";
-            color: root.theme_index == 1 ? #424957 : #b9bdc8;
-            font-size: 10px;
-            horizontal-alignment: right;
+        if root.expanded: Text {
+            x: 20px;
+            y: 99px;
+            text: "SYSTEM INTEGRATIONS";
+            color: root.theme_index == 1 ? #858d9b : #858c9a;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
             vertical-alignment: center;
         }
 
+        if root.expanded: Rectangle {
+            x: 20px;
+            y: 116px;
+            width: 112px;
+            height: 17px;
+            border-radius: 8px;
+            background: root.theme_index == 1 ? #e9edf3 : #242832;
+            Text {
+                width: parent.width;
+                height: parent.height;
+                text: "COMING SOON";
+                color: root.theme_index == 1 ? #626b79 : #aab0bc;
+                font-size: 8px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
         TouchArea {
-            x: 18px;
-            y: 8px;
-            width: 300px;
-            height: 48px;
+            x: 10px;
+            y: 7px;
+            width: parent.width - 105px;
+            height: 50px;
             property <length> drag-start-x: 0px;
             property <length> drag-start-y: 0px;
             property <bool> drag-started: false;
@@ -94,37 +178,11 @@ export component MainWindow inherits Window {
         }
 
         TouchArea {
-            x: parent.width - 100px;
-            y: 8px;
-            width: 82px;
+            x: parent.width - 88px;
+            y: 7px;
+            width: 78px;
             height: 48px;
             clicked => { root.next_theme(); }
-        }
-
-        if root.expanded: Rectangle {
-            x: 20px;
-            y: 70px;
-            width: parent.width - 40px;
-            height: 1px;
-            background: root.theme_index == 1 ? #cbd1dc : #393d47;
-        }
-
-        if root.expanded: Text {
-            x: 24px;
-            y: 88px;
-            text: "Your workspace, one small island.";
-            color: root.theme_index == 1 ? #505866 : #aeb4c0;
-            font-size: 13px;
-            vertical-alignment: center;
-        }
-
-        if root.expanded: Text {
-            x: 24px;
-            y: 108px;
-            text: "Click the theme label to switch appearance";
-            color: root.theme_index == 1 ? #737c8a : #777f8d;
-            font-size: 10px;
-            vertical-alignment: center;
         }
     }
 }
