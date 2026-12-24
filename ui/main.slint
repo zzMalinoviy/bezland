@@ -1,0 +1,106 @@
+export component MainWindow inherits Window {
+    title: "bezland";
+    width: 560px;
+    height: 150px;
+    background: #00000000;
+
+    in-out property <bool> expanded: false;
+    in-out property <int> theme_index: 0;
+    callback toggle_expanded();
+    callback next_theme();
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: root.expanded ? 132px : 64px;
+        background: root.theme_index == 0 ? #111318
+            : root.theme_index == 1 ? #e9edf4
+            : #25232d;
+        border-radius: 30px;
+        border-width: 1px;
+        border-color: root.theme_index == 0 ? #30343d
+            : root.theme_index == 1 ? #ffffff
+            : #514765;
+
+        animate height {
+            duration: 180ms;
+            easing: ease-in-out;
+        }
+
+        Text {
+            x: 26px;
+            y: 18px;
+            text: "bezland";
+            color: root.theme_index == 1 ? #17191f : #f5f6fa;
+            font-size: 19px;
+            font-weight: 700;
+            vertical-alignment: center;
+        }
+
+        Text {
+            x: 120px;
+            y: 21px;
+            text: root.expanded ? "QUICK PANEL" : "READY";
+            color: root.theme_index == 1 ? #626875 : #8c929f;
+            font-size: 10px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+
+        Text {
+            x: parent.width - 112px;
+            y: 20px;
+            width: 82px;
+            text: root.theme_index == 0 ? "DARK"
+                : root.theme_index == 1 ? "LIGHT"
+                : "GLASS";
+            color: root.theme_index == 1 ? #424957 : #b9bdc8;
+            font-size: 10px;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+
+        TouchArea {
+            x: 18px;
+            y: 8px;
+            width: 300px;
+            height: 48px;
+            clicked => { root.toggle_expanded(); }
+        }
+
+        TouchArea {
+            x: parent.width - 100px;
+            y: 8px;
+            width: 82px;
+            height: 48px;
+            clicked => { root.next_theme(); }
+        }
+
+        if root.expanded: Rectangle {
+            x: 20px;
+            y: 70px;
+            width: parent.width - 40px;
+            height: 1px;
+            background: root.theme_index == 1 ? #cbd1dc : #393d47;
+        }
+
+        if root.expanded: Text {
+            x: 24px;
+            y: 88px;
+            text: "Your workspace, one small island.";
+            color: root.theme_index == 1 ? #505866 : #aeb4c0;
+            font-size: 13px;
+            vertical-alignment: center;
+        }
+
+        if root.expanded: Text {
+            x: 24px;
+            y: 108px;
+            text: "Click the theme label to switch appearance";
+            color: root.theme_index == 1 ? #737c8a : #777f8d;
+            font-size: 10px;
+            vertical-alignment: center;
+        }
+    }
+}
