@@ -15,8 +15,6 @@ impl Application {
 
         window.set_theme_index(settings.borrow().theme.index() as i32);
 
-        #[cfg(target_os = "windows")]
-        crate::platform::windows::configure_window();
 
         {
             let weak = window.as_weak();
@@ -46,6 +44,11 @@ impl Application {
     }
 
     pub fn run(self) -> Result<(), slint::PlatformError> {
+        self.window.window().show()?;
+
+        #[cfg(target_os = "windows")]
+        crate::platform::windows::configure_window();
+
         self.window.run()
     }
 }
