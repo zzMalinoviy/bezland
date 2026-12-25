@@ -86,7 +86,10 @@ impl Application {
         #[cfg(target_os = "windows")]
         window.on_start_drag(crate::platform::windows::start_drag);
 
-        Ok(Self {\n            window,\n            settings_window,\n        })
+        Ok(Self {
+            window,
+            settings_window,
+        })
     }
 
     pub fn run(self) -> Result<(), slint::PlatformError> {
