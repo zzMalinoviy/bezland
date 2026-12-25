@@ -7,6 +7,8 @@ use std::{fs, path::PathBuf};
 #[serde(default)]
 pub struct Settings {
     pub theme: Theme,
+    pub always_on_top: bool,
+    // Kept for forward compatibility with settings created by earlier builds.
     pub launch_at_startup: bool,
     pub show_on_all_desktops: bool,
 }
@@ -15,6 +17,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: Theme::Dark,
+            always_on_top: true,
             launch_at_startup: false,
             show_on_all_desktops: true,
         }
