@@ -1,7 +1,7 @@
 export component MainWindow inherits Window {
     title: "bezland";
-    width: 440px;
-    height: 150px;
+    width: 480px;
+    height: 190px;
     background: #00000000;
 
     in-out property <bool> expanded: false;
@@ -11,103 +11,121 @@ export component MainWindow inherits Window {
     callback start_drag();
 
     Rectangle {
-        x: root.expanded ? 12px : 40px;
-        y: 4px;
-        width: root.expanded ? 416px : 360px;
-        height: root.expanded ? 142px : 62px;
-        background: root.theme_index == 0 ? #111319
-            : root.theme_index == 1 ? #f5f6fa
-            : #1c1b25;
-        border-radius: root.expanded ? 27px : 31px;
+        x: root.expanded ? 10px : 60px;
+        y: 8px;
+        width: root.expanded ? 460px : 360px;
+        height: root.expanded ? 166px : 66px;
+        background: root.theme_index == 0 ? #20211f
+            : root.theme_index == 1 ? #f1eee7
+            : #34343a;
+        border-radius: root.expanded ? 22px : 33px;
         border-width: 1px;
-        border-color: root.theme_index == 0 ? #30343e
-            : root.theme_index == 1 ? #dfe3eb
-            : #454052;
+        border-color: root.theme_index == 0 ? #3a3b36
+            : root.theme_index == 1 ? #d8d2c7
+            : #55545c;
 
-        animate x { duration: 240ms; easing: ease-in-out; }
-        animate width { duration: 240ms; easing: ease-in-out; }
-        animate height { duration: 240ms; easing: ease-in-out; }
-        animate border-radius { duration: 240ms; easing: ease-in-out; }
+        animate x { duration: 210ms; easing: ease-in-out; }
+        animate width { duration: 210ms; easing: ease-in-out; }
+        animate height { duration: 210ms; easing: ease-in-out; }
+        animate border-radius { duration: 210ms; easing: ease-in-out; }
 
         Rectangle {
-            x: 19px;
-            y: 19px;
-            width: 25px;
-            height: 25px;
-            border-radius: 9px;
-            background: root.theme_index == 0 ? #a6f36b
-                : root.theme_index == 1 ? #273b25
-                : #c6a7ff;
-            Rectangle {
-                x: 8px; y: 8px; width: 9px; height: 9px;
-                border-radius: 5px;
-                background: root.theme_index == 0 ? #182017
-                    : root.theme_index == 1 ? #d8f6c8 : #292236;
+            x: 17px; y: 16px;
+            width: 34px; height: 34px;
+            border-radius: 11px;
+            background: root.theme_index == 0 ? #c77b58
+                : root.theme_index == 1 ? #9b5539 : #d1a17f;
+            Text {
+                width: parent.width; height: parent.height;
+                text: "b.";
+                color: #201c19;
+                font-size: 19px; font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
             }
         }
 
         Text {
-            x: 55px; y: 15px;
+            x: 64px; y: 15px;
             text: "bezland";
-            color: root.theme_index == 1 ? #171a22 : #f5f6fa;
-            font-size: 17px; font-weight: 700;
+            color: root.theme_index == 1 ? #252520 : #f0eee8;
+            font-size: 17px; font-weight: 650;
             vertical-alignment: center;
         }
 
         Text {
-            x: 56px; y: 36px;
-            text: root.expanded ? "DESKTOP COMPANION" : "YOUR DESKTOP, IN FLOW";
-            color: root.theme_index == 1 ? #777f8d : #858c9a;
-            font-size: 8px; font-weight: 700; letter-spacing: 1px;
+            x: 65px; y: 37px;
+            text: "РАБОЧЕЕ ПРОСТРАНСТВО";
+            color: root.theme_index == 1 ? #827c70 : #a09d92;
+            font-size: 8px; font-weight: 600; letter-spacing: 1.1px;
             vertical-alignment: center;
         }
 
         Rectangle {
-            x: parent.width - 65px; y: 15px;
-            width: 42px; height: 31px; border-radius: 16px;
-            background: root.theme_index == 0 ? #242832
-                : root.theme_index == 1 ? #e7eaf0 : #302c3c;
+            x: parent.width - 105px; y: 18px;
+            width: 7px; height: 7px; border-radius: 4px;
+            background: #91a47c;
+        }
+        Text {
+            x: parent.width - 91px; y: 14px;
+            text: "АКТИВЕН";
+            color: root.theme_index == 1 ? #777264 : #aaa79c;
+            font-size: 8px; font-weight: 600; letter-spacing: 0.8px;
+            vertical-alignment: center;
+        }
+
+        Rectangle {
+            x: parent.width - 55px; y: 15px;
+            width: 38px; height: 36px;
+            border-radius: 12px;
+            background: root.theme_index == 0 ? #30312d
+                : root.theme_index == 1 ? #e4dfd5 : #45444b;
             Text {
                 width: parent.width; height: parent.height;
-                text: "⚙";
-                color: root.theme_index == 1 ? #555e6d : #c5cad4;
-                font-size: 18px; font-weight: 700;
+                text: "···";
+                color: root.theme_index == 1 ? #625d54 : #d2cec4;
+                font-size: 19px; font-weight: 700;
                 horizontal-alignment: center; vertical-alignment: center;
             }
         }
 
         if root.expanded: Rectangle {
-            x: 18px; y: 62px; width: parent.width - 36px;
+            x: 18px; y: 68px; width: parent.width - 36px;
             height: 1px;
-            background: root.theme_index == 1 ? #e1e4eb : #2b2e38;
+            background: root.theme_index == 1 ? #ded8ce : #3a3b36;
         }
+
         if root.expanded: Text {
-            x: 20px; y: 75px;
-            text: "A quieter way to interact with Windows.";
-            color: root.theme_index == 1 ? #343b48 : #e6e8ee;
-            font-size: 13px; font-weight: 600; vertical-alignment: center;
-        }
-        if root.expanded: Text {
-            x: 20px; y: 99px; text: "SYSTEM INTEGRATIONS";
-            color: root.theme_index == 1 ? #858d9b : #858c9a;
-            font-size: 8px; font-weight: 700; letter-spacing: 1px;
+            x: 20px; y: 83px;
+            text: "Ваше пространство. Ваш ритм.";
+            color: root.theme_index == 1 ? #292923 : #eeeae1;
+            font-size: 17px; font-weight: 600;
             vertical-alignment: center;
         }
+        if root.expanded: Text {
+            x: 21px; y: 111px;
+            text: "Небольшие инструменты, которые всегда рядом.";
+            color: root.theme_index == 1 ? #817b70 : #aaa79c;
+            font-size: 11px;
+            vertical-alignment: center;
+        }
+
         if root.expanded: Rectangle {
-            x: 20px; y: 116px; width: 112px; height: 17px;
-            border-radius: 8px;
-            background: root.theme_index == 1 ? #e9edf3 : #242832;
+            x: parent.width - 126px; y: 119px;
+            width: 106px; height: 30px;
+            border-radius: 9px;
+            background: root.theme_index == 0 ? #c77b58
+                : root.theme_index == 1 ? #9b5539 : #d1a17f;
             Text {
                 width: parent.width; height: parent.height;
-                text: "COMING SOON";
-                color: root.theme_index == 1 ? #626b79 : #aab0bc;
-                font-size: 8px; font-weight: 700;
+                text: "Настроить";
+                color: #201c19; font-size: 11px; font-weight: 650;
                 horizontal-alignment: center; vertical-alignment: center;
             }
         }
 
         TouchArea {
-            x: 10px; y: 7px; width: parent.width - 105px; height: 50px;
+            x: 8px; y: 7px; width: parent.width - 116px; height: 54px;
             property <length> drag-start-x: 0px;
             property <length> drag-start-y: 0px;
             property <bool> drag-started: false;
@@ -132,7 +150,12 @@ export component MainWindow inherits Window {
         }
 
         TouchArea {
-            x: parent.width - 72px; y: 7px; width: 56px; height: 48px;
+            x: parent.width - 65px; y: 7px; width: 56px; height: 52px;
+            clicked => { root.open_settings(); }
+        }
+
+        if root.expanded: TouchArea {
+            x: parent.width - 137px; y: 112px; width: 128px; height: 44px;
             clicked => { root.open_settings(); }
         }
     }
@@ -140,9 +163,9 @@ export component MainWindow inherits Window {
 
 export component SettingsWindow inherits Window {
     title: "bezland — Настройки";
-    width: 520px;
-    height: 430px;
-    background: #101218;
+    width: 620px;
+    height: 500px;
+    background: #171815;
 
     in-out property <int> theme_index: 0;
     in-out property <bool> island_topmost: true;
@@ -152,91 +175,165 @@ export component SettingsWindow inherits Window {
 
     Rectangle {
         x: 0px; y: 0px; width: parent.width; height: parent.height;
-        background: #101218;
-        border-radius: 18px;
-        border-width: 1px; border-color: #2b303b;
+        background: root.theme_index == 1 ? #f1eee7
+            : root.theme_index == 2 ? #29292e : #20211f;
+        border-radius: 16px;
+        border-width: 1px;
+        border-color: root.theme_index == 1 ? #d8d2c7
+            : root.theme_index == 2 ? #4a4950 : #3a3b36;
     }
 
-    Text {
-        x: 28px; y: 24px;
-        text: "Настройки";
-        color: #f3f5f8; font-size: 24px; font-weight: 700;
-    }
-    Text {
-        x: 29px; y: 56px;
-        text: "Настройте внешний вид и поведение островка";
-        color: #858c9a; font-size: 12px;
-    }
     Rectangle {
-        x: 28px; y: 91px; width: 464px; height: 1px;
-        background: #292e38;
+        x: 0px; y: 0px; width: 184px; height: parent.height;
+        background: root.theme_index == 1 ? #e8e3d9
+            : root.theme_index == 2 ? #24242a : #191a18;
+        border-radius: 16px;
     }
 
-    Text {
-        x: 29px; y: 116px; text: "ВНЕШНИЙ ВИД";
-        color: #a6f36b; font-size: 10px; font-weight: 700;
-        letter-spacing: 1px;
-    }
-    Text {
-        x: 29px; y: 151px; text: "Тема оформления";
-        color: #edf0f5; font-size: 14px; font-weight: 600;
-    }
-    Text {
-        x: 29px; y: 174px; text: "Выберите цветовую схему островка";
-        color: #858c9a; font-size: 11px;
-    }
-
-    for theme[index] in ["Тёмная", "Светлая", "Glass"] : TouchArea {
-        x: 28px + index * 154px; y: 210px;
-        width: 144px; height: 42px;
-        Rectangle {
-            width: parent.width; height: parent.height;
-            border-radius: 11px;
-            background: root.theme_index == index ? #263522 : #1b1f28;
-            border-width: 1px;
-            border-color: root.theme_index == index ? #a6f36b : #303541;
-        }
+    Rectangle {
+        x: 24px; y: 28px; width: 34px; height: 34px;
+        border-radius: 11px; background: #c77b58;
         Text {
             width: parent.width; height: parent.height;
-            text: theme;
-            color: root.theme_index == index ? #c9f5a8 : #c4c9d2;
-            font-size: 12px; font-weight: 600;
+            text: "b."; color: #201c19;
+            font-size: 19px; font-weight: 700;
             horizontal-alignment: center; vertical-alignment: center;
+        }
+    }
+    Text {
+        x: 69px; y: 29px; text: "bezland";
+        color: root.theme_index == 1 ? #252520 : #f0eee8;
+        font-size: 17px; font-weight: 650;
+        vertical-alignment: center;
+    }
+    Text {
+        x: 25px; y: 91px; text: "ПРОДУКТ";
+        color: root.theme_index == 1 ? #928a7c : #85847a;
+        font-size: 8px; font-weight: 650; letter-spacing: 1.2px;
+    }
+    Rectangle {
+        x: 16px; y: 117px; width: 152px; height: 38px;
+        border-radius: 8px;
+        background: root.theme_index == 1 ? #d9d2c6 : #30312d;
+    }
+    Rectangle {
+        x: 16px; y: 126px; width: 2px; height: 20px;
+        background: #c77b58;
+    }
+    Text {
+        x: 30px; y: 117px; text: "Оформление";
+        color: root.theme_index == 1 ? #292923 : #eeeae1;
+        font-size: 11px; font-weight: 600;
+        vertical-alignment: center;
+    }
+    Text {
+        x: 30px; y: 169px; text: "Поведение";
+        color: root.theme_index == 1 ? #777264 : #aaa79c;
+        font-size: 11px; font-weight: 500;
+        vertical-alignment: center;
+    }
+    Rectangle {
+        x: 24px; y: 446px; width: 136px; height: 1px;
+        background: root.theme_index == 1 ? #d2cbbf : #343530;
+    }
+    Text {
+        x: 25px; y: 459px; text: "Настройки приложения";
+        color: root.theme_index == 1 ? #928a7c : #85847a;
+        font-size: 9px; vertical-alignment: center;
+    }
+
+    Text {
+        x: 216px; y: 32px; text: "Оформление";
+        color: root.theme_index == 1 ? #252520 : #f0eee8;
+        font-size: 25px; font-weight: 650;
+    }
+    Text {
+        x: 217px; y: 69px;
+        text: "Внешний вид bezland";
+        color: root.theme_index == 1 ? #817b70 : #aaa79c;
+        font-size: 11px;
+    }
+
+    Text {
+        x: 217px; y: 119px; text: "ТЕМА";
+        color: root.theme_index == 1 ? #928a7c : #85847a;
+        font-size: 8px; font-weight: 650; letter-spacing: 1.2px;
+    }
+
+    for theme[index] in ["Тёмная", "Светлая", "Стекло"] : TouchArea {
+        x: 216px + index * 122px; y: 145px;
+        width: 112px; height: 92px;
+        Rectangle {
+            width: parent.width; height: parent.height;
+            border-radius: 9px;
+            background: root.theme_index == index
+                ? (root.theme_index == 1 ? #e2dbcf : #30312d)
+                : (root.theme_index == 1 ? #ebe6dd : #262723);
+            border-width: 1px;
+            border-color: root.theme_index == index ? #c77b58
+                : (root.theme_index == 1 ? #d8d2c7 : #3a3b36);
+        }
+        Rectangle {
+            x: 12px; y: 12px; width: 88px; height: 39px;
+            border-radius: 6px;
+            background: index == 0 ? #20211f : index == 1 ? #f1eee7 : #34343a;
+            border-width: 1px; border-color: index == 1 ? #d8d2c7 : #55545c;
+        }
+        Rectangle {
+            x: 20px; y: 21px; width: 18px; height: 18px;
+            border-radius: 5px; background: #c77b58;
+        }
+        Rectangle {
+            x: 45px; y: 22px; width: 42px; height: 4px;
+            border-radius: 2px; background: index == 1 ? #777264 : #aaa79c;
+        }
+        Rectangle {
+            x: 45px; y: 31px; width: 28px; height: 3px;
+            border-radius: 2px; background: index == 1 ? #c4bdae : #62635d;
+        }
+        Text {
+            x: 12px; y: 59px; text: theme;
+            color: root.theme_index == 1 ? #39382f : #e4e0d7;
+            font-size: 10px; font-weight: 600;
+            vertical-alignment: center;
+        }
+        if root.theme_index == index: Text {
+            x: 82px; y: 59px; text: "✓";
+            color: #c77b58; font-size: 11px; font-weight: 700;
+            vertical-alignment: center;
         }
         clicked => { root.theme_index = index; root.theme_changed(index); }
     }
 
     Rectangle {
-        x: 28px; y: 279px; width: 464px; height: 1px;
-        background: #292e38;
+        x: 216px; y: 267px; width: 372px; height: 1px;
+        background: root.theme_index == 1 ? #d8d2c7 : #3a3b36;
     }
     Text {
-        x: 29px; y: 301px; text: "ПОВЕДЕНИЕ";
-        color: #a6f36b; font-size: 10px; font-weight: 700;
-        letter-spacing: 1px;
+        x: 217px; y: 291px; text: "Поверх остальных окон";
+        color: root.theme_index == 1 ? #292923 : #eeeae1;
+        font-size: 12px; font-weight: 600;
     }
     Text {
-        x: 29px; y: 337px; text: "Поверх остальных окон";
-        color: #edf0f5; font-size: 13px; font-weight: 600;
-    }
-    Text {
-        x: 29px; y: 359px;
-        text: "Островок остаётся видимым поверх приложений";
-        color: #858c9a; font-size: 11px;
+        x: 217px; y: 314px;
+        text: "Островок остаётся на переднем плане.";
+        color: root.theme_index == 1 ? #817b70 : #aaa79c;
+        font-size: 10px;
     }
 
     TouchArea {
-        x: 438px; y: 333px; width: 54px; height: 30px;
+        x: 536px; y: 292px; width: 52px; height: 28px;
         Rectangle {
-            x: 0px; y: 2px; width: 54px; height: 26px;
-            border-radius: 13px;
-            background: root.island_topmost ? #a6f36b : #343a46;
+            x: 0px; y: 2px; width: 52px; height: 24px;
+            border-radius: 12px;
+            background: root.island_topmost ? #c77b58
+                : (root.theme_index == 1 ? #d2cbbf : #44453f);
         }
         Rectangle {
-            x: root.island_topmost ? 29px : 3px; y: 5px;
+            x: root.island_topmost ? 29px : 3px; y: 4px;
             width: 20px; height: 20px; border-radius: 10px;
-            background: #ffffff;
-            animate x { duration: 130ms; }
+            background: #f7f4ed;
+            animate x { duration: 140ms; }
         }
         clicked => {
             root.island_topmost = !root.island_topmost;
@@ -244,16 +341,27 @@ export component SettingsWindow inherits Window {
         }
     }
 
+    Rectangle {
+        x: 216px; y: 365px; width: 372px; height: 1px;
+        background: root.theme_index == 1 ? #d8d2c7 : #3a3b36;
+    }
+    Text {
+        x: 217px; y: 391px; text: "Изменения сохраняются автоматически";
+        color: root.theme_index == 1 ? #928a7c : #85847a;
+        font-size: 9px;
+    }
+
     TouchArea {
-        x: 358px; y: 386px; width: 134px; height: 32px;
+        x: 470px; y: 438px; width: 118px; height: 34px;
         Rectangle {
             width: parent.width; height: parent.height;
-            border-radius: 10px; background: #a6f36b;
+            border-radius: 8px;
+            background: #c77b58;
         }
         Text {
             width: parent.width; height: parent.height;
-            text: "Готово"; color: #172012;
-            font-size: 12px; font-weight: 700;
+            text: "Готово";
+            color: #201c19; font-size: 11px; font-weight: 650;
             horizontal-alignment: center; vertical-alignment: center;
         }
         clicked => { root.close_requested(); }
