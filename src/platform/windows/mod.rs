@@ -109,7 +109,6 @@ pub fn start_drag() {
     }
 }
 
-
 /// Updates the native z-order without activating the island.
 pub fn set_always_on_top(enabled: bool) {
     // SAFETY: The handle is checked before calling SetWindowPos.
