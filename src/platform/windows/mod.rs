@@ -17,6 +17,7 @@ const WS_OVERLAPPEDWINDOW: LongPtr = 0x00CF_0000;
 const WS_POPUP: LongPtr = 0x8000_0000u32 as LongPtr;
 const WS_EX_TOOLWINDOW: LongPtr = 0x0000_0080;
 const HWND_TOPMOST: Hwnd = -1isize as Hwnd;
+const HWND_NOTOPMOST: Hwnd = -2isize as Hwnd;
 const SWP_NOACTIVATE: Uint = 0x0010;
 const SWP_SHOWWINDOW: Uint = 0x0040;
 const SWP_FRAMECHANGED: Uint = 0x0020;
@@ -53,7 +54,7 @@ fn find_window() -> Hwnd {
 }
 
 /// Converts the Slint window into a compact, borderless, always-on-top island.
-pub fn configure_window() -> bool {
+pub fn configure_window(always_on_top: bool) -> bool {
     // SAFETY: The returned handle is checked before use.
     unsafe {
         let hwnd = find_window();
@@ -72,7 +73,7 @@ pub fn configure_window() -> bool {
         let x = (screen_width - WINDOW_WIDTH) / 2;
         let positioned = SetWindowPos(
             hwnd,
-            HWND_TOPMOST,
+            if always_on_top { HWND_TOPMOST } else { HWND_NOTOPMOST },
             x,
             TOP_OFFSET,
             WINDOW_WIDTH,
@@ -101,5 +102,19 @@ pub fn start_drag() {
         }
         ReleaseCapture();
         SendMessageW(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+    }
+}
+
+
+/// Updates the native z-order without activating the island.
+pub fn set_always_on_top(enabled: bool) {
+    // SAFETY: The handle is checked before calling SetWindowPos.
+    unsafe {
+        let hwnd = find_window();
+        if hwnd.is_null() {
+            return;
+        }
+        let insert_after = if enabled { HWND_TOPMOST } else { HWND_NOTOPMOST };
+        SetWindowPos(hwnd, insert_after, 0, 0, 0, 0, 0x0001 | 0x0002 | SWP_NOACTIVATE);
     }
 }
