@@ -145,9 +145,9 @@ export component SettingsWindow inherits Window {
     background: #101218;
 
     in-out property <int> theme_index: 0;
-    in-out property <bool> always_on_top: true;
+    in-out property <bool> island_topmost: true;
     callback theme_changed(int);
-    callback always_on_top_changed(bool);
+    callback island_topmost_changed(bool);
     callback close_requested();
 
     Rectangle {
@@ -230,17 +230,17 @@ export component SettingsWindow inherits Window {
         Rectangle {
             x: 0px; y: 2px; width: 54px; height: 26px;
             border-radius: 13px;
-            background: root.always_on_top ? #a6f36b : #343a46;
+            background: root.island_topmost ? #a6f36b : #343a46;
         }
         Rectangle {
-            x: root.always_on_top ? 29px : 3px; y: 5px;
+            x: root.island_topmost ? 29px : 3px; y: 5px;
             width: 20px; height: 20px; border-radius: 10px;
             background: #ffffff;
             animate x { duration: 130ms; }
         }
         clicked => {
-            root.always_on_top = !root.always_on_top;
-            root.always_on_top_changed(root.always_on_top);
+            root.island_topmost = !root.island_topmost;
+            root.island_topmost_changed(root.island_topmost);
         }
     }
 
