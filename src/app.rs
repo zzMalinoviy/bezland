@@ -17,7 +17,7 @@ impl Application {
 
         window.set_theme_index(settings.borrow().theme.index() as i32);
         settings_window.set_theme_index(settings.borrow().theme.index() as i32);
-        settings_window.set_always_on_top(settings.borrow().always_on_top);
+        settings_window.set_island_topmost(settings.borrow().always_on_top);
 
         {
             let weak = window.as_weak();
@@ -66,9 +66,9 @@ impl Application {
                     current.save();
                 }
                 #[cfg(target_os = "windows")]
-                crate::platform::windows::set_always_on_top(enabled);
+                crate::platform::windows::set_island_topmost(enabled);
                 if let Some(settings_window) = settings_weak.upgrade() {
-                    settings_window.set_always_on_top(enabled);
+                    settings_window.set_island_topmost(enabled);
                 }
                 tracing::info!(enabled, "Always-on-top preference changed");
             });
