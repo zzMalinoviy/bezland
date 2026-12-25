@@ -59,14 +59,14 @@ impl Application {
         {
             let settings = Rc::clone(&settings);
             let settings_weak = settings_window.as_weak();
-            settings_window.on_always_on_top_changed(move |enabled| {
+            settings_window.on_island_topmost_changed(move |enabled| {
                 {
                     let mut current = settings.borrow_mut();
                     current.always_on_top = enabled;
                     current.save();
                 }
                 #[cfg(target_os = "windows")]
-                crate::platform::windows::set_island_topmost(enabled);
+                crate::platform::windows::set_always_on_top(enabled);
                 if let Some(settings_window) = settings_weak.upgrade() {
                     settings_window.set_island_topmost(enabled);
                 }
