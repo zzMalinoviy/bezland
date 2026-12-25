@@ -73,7 +73,11 @@ pub fn configure_window(always_on_top: bool) -> bool {
         let x = (screen_width - WINDOW_WIDTH) / 2;
         let positioned = SetWindowPos(
             hwnd,
-            if always_on_top {\n                HWND_TOPMOST\n            } else {\n                HWND_NOTOPMOST\n            },
+            if always_on_top {
+                HWND_TOPMOST
+            } else {
+                HWND_NOTOPMOST
+            },
             x,
             TOP_OFFSET,
             WINDOW_WIDTH,
@@ -114,7 +118,19 @@ pub fn set_always_on_top(enabled: bool) {
         if hwnd.is_null() {
             return;
         }
-        let insert_after = if enabled {\n            HWND_TOPMOST\n        } else {\n            HWND_NOTOPMOST\n        };
-        SetWindowPos(\n            hwnd,\n            insert_after,\n            0,\n            0,\n            0,\n            0,\n            0x0001 | 0x0002 | SWP_NOACTIVATE,\n        );
+        let insert_after = if enabled {
+            HWND_TOPMOST
+        } else {
+            HWND_NOTOPMOST
+        };
+        SetWindowPos(
+            hwnd,
+            insert_after,
+            0,
+            0,
+            0,
+            0,
+            0x0001 | 0x0002 | SWP_NOACTIVATE,
+        );
     }
 }
